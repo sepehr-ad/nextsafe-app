@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>AmanStep Analyst View</title>
+    <link rel="stylesheet" href="analyst.css?v=1" />
+    <script src="campaigns.js?v=1" defer></script>
+    <script src="analyst.js?v=1" defer></script>
+  </head>
+  <body>
+    <p class="synthetic-banner" role="note"><strong>Synthetic demo data.</strong> Every case, account, number and name on this page is invented.</p>
+    <main>
+      <header class="intro">
+        <p class="eyebrow">AmanStep · analyst view · prototype</p>
+        <h1>Linked cases for a bank fraud team</h1>
+        <p>Reports from people who chose to share their case are linked <strong>only</strong> when they share a receiving IBAN (checksum-valid), a phone number or a web address. Names never link cases. Totals, warnings and suggested steps come from fixed rules; the AmanStep agent can add a short checked summary.</p>
+      </header>
+      <section class="stats" aria-label="Overview" id="stats"></section>
+      <section id="campaigns" class="campaigns" aria-label="Campaigns"></section>
+      <p class="source-note" id="source-note"></p>
+      <p class="source-note"><a href="../">Back to AmanStep</a></p>
+    </main>
+  </body>
+</html>

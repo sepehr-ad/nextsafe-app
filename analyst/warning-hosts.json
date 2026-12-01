@@ -1,0 +1,493 @@
+{
+ "source": "UAE Capital Market Authority",
+ "source_url": "https://www.uaecma.gov.ae/en/open-data/warnings.aspx",
+ "retrieved_at": "2026-11-17",
+ "attribution": "Source: UAE Capital Market Authority open data, retrieved 2026-11-17.",
+ "hosts": [
+  {
+   "host": "4t.com",
+   "record_id": "CMA-2024-07-24-8",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "agcx.com",
+   "record_id": "CMA-undated-46",
+   "published_date": null
+  },
+  {
+   "host": "ajmantadawul.com",
+   "record_id": "CMA-2025-08-04-1",
+   "published_date": "2025-08-04"
+  },
+  {
+   "host": "algobi.com",
+   "record_id": "CMA-2026-02-25-1",
+   "published_date": "2026-02-25"
+  },
+  {
+   "host": "amanahclub.net",
+   "record_id": "CMA-2025-03-25-1",
+   "published_date": "2025-03-25"
+  },
+  {
+   "host": "amc-almal.capital",
+   "record_id": "CMA-2025-04-29-1",
+   "published_date": "2025-04-29"
+  },
+  {
+   "host": "anbcaitals.com",
+   "record_id": "CMA-2025-04-21-1",
+   "published_date": "2025-04-21"
+  },
+  {
+   "host": "ar.200invest.com",
+   "record_id": "CMA-2026-06-24-1",
+   "published_date": "2026-06-24"
+  },
+  {
+   "host": "ar.honorfx.com",
+   "record_id": "CMA-2024-07-24-3",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "arbitrageprime.com",
+   "record_id": "CMA-2026-05-05-1",
+   "published_date": "2026-05-05"
+  },
+  {
+   "host": "axiainvestments.com",
+   "record_id": "CMA-2022-05-19-1",
+   "published_date": "2022-05-19"
+  },
+  {
+   "host": "bellstrade.com",
+   "record_id": "CMA-2023-01-10-2",
+   "published_date": "2023-01-10"
+  },
+  {
+   "host": "binexfx.com",
+   "record_id": "CMA-2025-09-26-1",
+   "published_date": "2025-09-26"
+  },
+  {
+   "host": "broker.milescapitals.com",
+   "record_id": "CMA-2026-11-16-1",
+   "published_date": "2026-11-16"
+  },
+  {
+   "host": "brokwasata.com",
+   "record_id": "CMA-2023-03-21-1",
+   "published_date": "2023-03-21"
+  },
+  {
+   "host": "ca.greenstone.agency",
+   "record_id": "CMA-2025-07-08-1",
+   "published_date": "2025-07-08"
+  },
+  {
+   "host": "cfd.ae",
+   "record_id": "CMA-2024-02-14-1",
+   "published_date": "2024-02-14"
+  },
+  {
+   "host": "cmsprime.com",
+   "record_id": "CMA-2024-07-24-6",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "daman-invest.com",
+   "record_id": "CMA-2022-03-24-1",
+   "published_date": "2022-03-24"
+  },
+  {
+   "host": "damaninv.com",
+   "record_id": "CMA-2022-03-24-1",
+   "published_date": "2022-03-24"
+  },
+  {
+   "host": "dinarmm.ae",
+   "record_id": "CMA-2026-10-13-1",
+   "published_date": "2026-10-13"
+  },
+  {
+   "host": "drahim.com",
+   "record_id": "CMA-undated-23",
+   "published_date": null
+  },
+  {
+   "host": "dubai.platforms.app",
+   "record_id": "CMA-2026-06-18-1",
+   "published_date": "2026-06-18"
+  },
+  {
+   "host": "dubaifinancial.org",
+   "record_id": "CMA-2025-04-16-1",
+   "published_date": "2025-04-16"
+  },
+  {
+   "host": "dxboption.com",
+   "record_id": "CMA-2024-07-24-18",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "eltaawon.com",
+   "record_id": "CMA-2024-03-27-1",
+   "published_date": "2024-03-27"
+  },
+  {
+   "host": "equiity.com",
+   "record_id": "CMA-2024-03-27-2",
+   "published_date": "2024-03-27"
+  },
+  {
+   "host": "excellencefx.com",
+   "record_id": "CMA-2025-04-08-1",
+   "published_date": "2025-04-08"
+  },
+  {
+   "host": "exotic-fx.com",
+   "record_id": "CMA-2025-06-20-1",
+   "published_date": "2025-06-20"
+  },
+  {
+   "host": "exuberance.ae",
+   "record_id": "CMA-2024-07-24-14",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "financial.org",
+   "record_id": "CMA-undated-47",
+   "published_date": null
+  },
+  {
+   "host": "financialgcc.com",
+   "record_id": "CMA-2025-11-24-1",
+   "published_date": "2025-11-24"
+  },
+  {
+   "host": "forex.com",
+   "record_id": "CMA-2024-07-24-11",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "fxnewstoday.ae",
+   "record_id": "CMA-undated-1",
+   "published_date": null
+  },
+  {
+   "host": "fxpro.ae",
+   "record_id": "CMA-2024-07-24-15",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "gcfx24.com",
+   "record_id": "CMA-2025-11-28-1",
+   "published_date": "2025-11-28"
+  },
+  {
+   "host": "gifxprime.com",
+   "record_id": "CMA-2022-10-28-1",
+   "published_date": "2022-10-28"
+  },
+  {
+   "host": "greenstone-agency.vip",
+   "record_id": "CMA-2025-07-08-1",
+   "published_date": "2025-07-08"
+  },
+  {
+   "host": "gulftrader.ae",
+   "record_id": "CMA-2021-01-24-1",
+   "published_date": "2021-01-24"
+  },
+  {
+   "host": "gulftrader.com",
+   "record_id": "CMA-2021-01-24-1",
+   "published_date": "2021-01-24"
+  },
+  {
+   "host": "hmarkets.com",
+   "record_id": "CMA-2024-07-24-13",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "hoxtonfx.com",
+   "record_id": "CMA-2026-10-28-1",
+   "published_date": "2026-10-28"
+  },
+  {
+   "host": "icmcapital.co.uk",
+   "record_id": "CMA-2024-07-24-5",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "inefex.online",
+   "record_id": "CMA-2025-09-03-1",
+   "published_date": "2025-09-03"
+  },
+  {
+   "host": "inefex.pro",
+   "record_id": "CMA-2025-09-03-1",
+   "published_date": "2025-09-03"
+  },
+  {
+   "host": "investico.com",
+   "record_id": "CMA-2025-02-04-2",
+   "published_date": "2025-02-04"
+  },
+  {
+   "host": "jkvglobal.com",
+   "record_id": "CMA-2026-09-28-1",
+   "published_date": "2026-09-28"
+  },
+  {
+   "host": "khaleej.tech",
+   "record_id": "CMA-undated-50",
+   "published_date": null
+  },
+  {
+   "host": "khalejinvest.com",
+   "record_id": "CMA-undated-18",
+   "published_date": null
+  },
+  {
+   "host": "market10.net",
+   "record_id": "CMA-2026-10-22-1",
+   "published_date": "2026-10-22"
+  },
+  {
+   "host": "mhmarkets.com",
+   "record_id": "CMA-2026-04-27-1",
+   "published_date": "2026-04-27"
+  },
+  {
+   "host": "milescap.com",
+   "record_id": "CMA-2026-11-16-1",
+   "published_date": "2026-11-16"
+  },
+  {
+   "host": "milescapital.global",
+   "record_id": "CMA-2026-11-16-1",
+   "published_date": "2026-11-16"
+  },
+  {
+   "host": "mobtrader.tecomtrader.com",
+   "record_id": "CMA-2024-04-25-1",
+   "published_date": "2024-04-25"
+  },
+  {
+   "host": "naqdi.com",
+   "record_id": "CMA-2026-04-06-3",
+   "published_date": "2026-04-06"
+  },
+  {
+   "host": "neolinfx.com",
+   "record_id": "CMA-2026-10-14-1",
+   "published_date": "2026-10-14"
+  },
+  {
+   "host": "neomlineinvest.com",
+   "record_id": "CMA-2025-11-03-1",
+   "published_date": "2025-11-03"
+  },
+  {
+   "host": "netotrade.ae",
+   "record_id": "CMA-undated-42",
+   "published_date": null
+  },
+  {
+   "host": "noor-capital.co",
+   "record_id": "CMA-2024-11-12-1",
+   "published_date": "2024-11-12"
+  },
+  {
+   "host": "noorcapitalarabic.com",
+   "record_id": "CMA-2021-02-22-1",
+   "published_date": "2021-02-22"
+  },
+  {
+   "host": "nxgmarkets.com",
+   "record_id": "CMA-2026-04-03-1",
+   "published_date": "2026-04-03"
+  },
+  {
+   "host": "pemaxx.com",
+   "record_id": "CMA-2026-06-08-1",
+   "published_date": "2026-06-08"
+  },
+  {
+   "host": "pemaxx.com",
+   "record_id": "CMA-2024-07-24-12",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "prideholding.com",
+   "record_id": "CMA-2024-04-15-1",
+   "published_date": "2024-04-15"
+  },
+  {
+   "host": "psfxpro.com",
+   "record_id": "CMA-2024-07-24-1",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "pursa.co",
+   "record_id": "CMA-2024-01-22-2",
+   "published_date": "2024-01-22"
+  },
+  {
+   "host": "q8lp.com",
+   "record_id": "CMA-undated-11",
+   "published_date": null
+  },
+  {
+   "host": "quilcapital.com",
+   "record_id": "CMA-2026-04-21-1",
+   "published_date": "2026-04-21"
+  },
+  {
+   "host": "radhikafx.com",
+   "record_id": "CMA-2026-10-02-1",
+   "published_date": "2026-10-02"
+  },
+  {
+   "host": "right-suit.com",
+   "record_id": "CMA-2025-02-17-1",
+   "published_date": "2025-02-17"
+  },
+  {
+   "host": "royalindexllcuae.wordpress.com",
+   "record_id": "CMA-2024-07-24-10",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "saxobanc.com",
+   "record_id": "CMA-2025-05-12-1",
+   "published_date": "2025-05-12"
+  },
+  {
+   "host": "secure.exoticfx.com",
+   "record_id": "CMA-2025-06-20-1",
+   "published_date": "2025-06-20"
+  },
+  {
+   "host": "seguro.ae",
+   "record_id": "CMA-2026-05-04-1",
+   "published_date": "2026-05-04"
+  },
+  {
+   "host": "sgbbrokersdealers.com",
+   "record_id": "CMA-undated-52",
+   "published_date": null
+  },
+  {
+   "host": "sgmorgan.com",
+   "record_id": "CMA-undated-49",
+   "published_date": null
+  },
+  {
+   "host": "sicoksa.com",
+   "record_id": "CMA-undated-17",
+   "published_date": null
+  },
+  {
+   "host": "skylinetrading.com",
+   "record_id": "CMA-2026-03-12-1",
+   "published_date": "2026-03-12"
+  },
+  {
+   "host": "smartfx.com",
+   "record_id": "CMA-2024-07-24-4",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "svfx.ae",
+   "record_id": "CMA-2024-07-24-17",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "tradeeu-global.com",
+   "record_id": "CMA-2026-08-11-1",
+   "published_date": "2026-08-11"
+  },
+  {
+   "host": "tradetime.com",
+   "record_id": "CMA-undated-12",
+   "published_date": null
+  },
+  {
+   "host": "tradeultra.com",
+   "record_id": "CMA-2024-07-24-7",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "trcfx.com",
+   "record_id": "CMA-2025-04-22-1",
+   "published_date": "2025-04-22"
+  },
+  {
+   "host": "triomarkets.com",
+   "record_id": "CMA-2024-07-24-9",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "uae.ausglobaluk.com",
+   "record_id": "CMA-undated-56",
+   "published_date": null
+  },
+  {
+   "host": "uaeinvbank.com",
+   "record_id": "CMA-2025-11-12-1",
+   "published_date": "2025-11-12"
+  },
+  {
+   "host": "ubc-uaeinvest.com",
+   "record_id": "CMA-undated-55",
+   "published_date": null
+  },
+  {
+   "host": "utrademarkets.com",
+   "record_id": "CMA-2025-06-23-1",
+   "published_date": "2025-06-23"
+  },
+  {
+   "host": "vpfx.net",
+   "record_id": "CMA-2024-07-24-2",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "webtrader.noor-capital.co",
+   "record_id": "CMA-2024-11-12-1",
+   "published_date": "2024-11-12"
+  },
+  {
+   "host": "xcmarket.com",
+   "record_id": "CMA-2025-12-11-1",
+   "published_date": "2025-12-11"
+  },
+  {
+   "host": "yamarkets.com",
+   "record_id": "CMA-2026-04-03-1",
+   "published_date": "2026-04-03"
+  },
+  {
+   "host": "zam.capital",
+   "record_id": "CMA-2022-03-17-1",
+   "published_date": "2022-03-17"
+  },
+  {
+   "host": "zara-fx.com",
+   "record_id": "CMA-2024-07-24-16",
+   "published_date": "2024-07-24"
+  },
+  {
+   "host": "zenstox.com",
+   "record_id": "CMA-2025-03-05-1",
+   "published_date": "2025-03-05"
+  },
+  {
+   "host": "zettacapitals.com",
+   "record_id": "CMA-2026-08-18-1",
+   "published_date": "2026-08-18"
+  }
+ ]
+}
