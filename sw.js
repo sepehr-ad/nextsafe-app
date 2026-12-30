@@ -1,6 +1,6 @@
 importScripts('./engine/bundle.js?v=3');
 
-const CACHE = 'amanstep-shell-v55';
+const CACHE = 'amanstep-shell-v56';
 const GUIDANCE_CACHE = 'amanstep-guidance-v1';
 const APP_ROOT = new URL('./', self.location.href);
 
@@ -17,7 +17,7 @@ const LAST_GOOD_BUNDLE = assetUrl('data/advisory_bundle.last-good.json');
 const LAST_GOOD_BUNDLE_PATH = new URL(LAST_GOOD_BUNDLE).pathname;
 const ASSETS = [
   HOME_URL,
-  assetUrl('styles.css?v=36'),
+  assetUrl('styles.css?v=37'),
   assetUrl('about.html'),
   assetUrl('privacy.html'),
   assetUrl('terms.html'),
@@ -40,7 +40,12 @@ const ASSETS = [
   assetUrl('engine/trusted-store.js?v=1'),
   assetUrl('engine/followups.js?v=1'),
   assetUrl('engine/vault.js?v=3'),
-  assetUrl('app.js?v=45'),
+  assetUrl('app.js?v=46'),
+  assetUrl('rent/index.html'),
+  assetUrl('rent/rent.css?v=1'),
+  assetUrl('rent/rent.js?v=1'),
+  assetUrl('engine/rental.js?v=1'),
+  assetUrl('engine/listing-device.js?v=1'),
   assetUrl('manifest.webmanifest'),
   assetUrl('icon.svg'),
   assetUrl('runtime-policies.js'),

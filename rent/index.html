@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="theme-color" content="#063f3b" />
+    <title>AmanStep: check before you pay the deposit</title>
+    <link rel="icon" href="../icon.svg" />
+    <link rel="stylesheet" href="rent.css?v=1" />
+    <script src="../engine/paths.js?v=1" defer></script>
+    <script src="../engine/qwen.js?v=2" defer></script>
+    <script src="../engine/redact.js?v=1" defer></script>
+    <script src="../engine/evidence-agent.js?v=1" defer></script>
+    <script src="../engine/rental.js?v=1" defer></script>
+    <script src="../engine/listing-device.js?v=1" defer></script>
+    <script src="rent.js?v=1" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../">AmanStep</a>
+      <button id="language" type="button" class="quiet" lang="ar">العربية</button>
+    </header>
+    <main>
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <p id="example-note" class="example-note" data-t="exampleNote" hidden></p>
+
+      <form id="ad-form" class="block">
+        <label for="ad" data-t="adLabel"></label>
+        <textarea id="ad" dir="auto" rows="5" maxlength="4000" autocomplete="off" required></textarea>
+        <div class="row">
+          <button type="submit" class="primary" data-t="check"></button>
+          <label id="photo-button" class="button" for="photo" data-t="photo" hidden></label>
+          <input id="photo" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          <button id="example" type="button" class="quiet" data-t="example"></button>
+        </div>
+        <div id="photo-consent" class="consent" hidden>
+          <img id="photo-preview" alt="" />
+          <p data-t="photoConsent"></p>
+          <div class="row">
+            <button id="photo-send" type="button" class="primary" data-t="photoSend"></button>
+            <button id="photo-cancel" type="button" class="quiet" data-t="cancel"></button>
+          </div>
+        </div>
+        <p id="ad-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="result" hidden>
+        <section id="verdict" class="verdict" aria-live="polite" tabindex="-1">
+          <p class="verdict-label" data-t="verdictLabel"></p>
+          <h2 id="verdict-title"></h2>
+          <p id="verdict-next"></p>
+          <p id="verdict-change" class="change" hidden></p>
+        </section>
+
+        <section class="block" id="reasons-block" aria-labelledby="reasons-title">
+          <h2 id="reasons-title" data-t="reasonsTitle"></h2>
+          <ul id="reasons" class="reasons"></ul>
+          <div id="device-box" class="consent" hidden>
+            <p data-t="deviceBody"></p>
+            <button id="device-load" type="button" data-t="deviceLoad"></button>
+            <p id="device-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+          <div id="ai-box" class="consent" hidden>
+            <p id="ai-body"></p>
+            <pre id="ai-preview" dir="auto" class="preview"></pre>
+            <button id="ai-send" type="button" class="primary" data-t="aiSend"></button>
+            <p id="ai-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+          <p id="reader-note" class="small"></p>
+        </section>
+
+        <section class="block" aria-labelledby="questions-title">
+          <h2 id="questions-title" data-t="questionsTitle"></h2>
+          <div id="questions"></div>
+        </section>
+
+        <section class="block" id="ask-block" aria-labelledby="ask-title">
+          <h2 id="ask-title" data-t="askTitle"></h2>
+          <p data-t="askBody"></p>
+          <pre id="message" class="preview"></pre>
+          <button id="copy" type="button" class="primary" data-t="copy"></button>
+          <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <form id="reply-form" class="block">
+          <label for="reply" class="heading" data-t="replyLabel"></label>
+          <textarea id="reply" dir="auto" rows="3" maxlength="2000" autocomplete="off" required></textarea>
+          <div class="row">
+            <button type="submit" class="primary" data-t="replyCheck"></button>
+            <button id="example-reply" type="button" class="quiet" data-t="exampleReply" hidden></button>
+          </div>
+        </form>
+
+        <section class="block" aria-labelledby="official-title">
+          <h2 id="official-title" data-t="officialTitle"></h2>
+          <p data-t="officialBody"></p>
+          <div id="official"></div>
+        </section>
+
+        <section class="block" aria-labelledby="trail-title">
+          <h2 id="trail-title" data-t="trailTitle"></h2>
+          <ol id="trail" class="trail"></ol>
+        </section>
+
+        <p class="paid"><a class="button danger" href="../#money-sent" data-t="paid"></a></p>
+        <p class="small" data-t="saved"></p>
+        <button id="delete" type="button" class="quiet" data-t="deleteCheck"></button>
+      </div>
+      <p class="small limits" data-t="limits"></p>
+    </main>
+  </body>
+</html>

@@ -10,7 +10,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=36" />
+    <link rel="stylesheet" href="styles.css?v=37" />
     <title>AmanStep — UAE Scam Emergency &amp; Recovery Agent</title>
   </head>
   <body>
@@ -74,6 +74,10 @@
         </details>
         <section class="journey-panel home-choice-panel" aria-labelledby="journey-heading">
           <h1 id="journey-heading" data-i18n="heroTitle">What is happening right now?</h1>
+          <a class="rent-entry" href="rent/index.html">
+            <strong data-i18n="rentTitle">Paying a rental deposit? Check it first</strong>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
           <div class="journey-grid">
             <button class="journey-card urgent" data-situation="active_call" data-incident-type="unknown">
               <span class="journey-icon danger" aria-hidden="true">!</span>
@@ -347,7 +351,7 @@
         <a href="analyst/" data-i18n="analystLink">For bank fraud teams (demo) · لفرق الاحتيال في البنوك</a>
       </nav>
       <p data-i18n="footer">Independent decision support. Not affiliated with Dubai Police, TDRA, CBUAE, or any bank.</p>
-      <p class="build-stamp">Prototype build 39b6502d485b, not affiliated with any government body or bank.</p>
+      <p class="build-stamp">Prototype build local, not affiliated with any government body or bank.</p>
     </footer>
     <template id="shared-payload"></template>
     <dialog id="money-dialog" class="choice-dialog">
@@ -421,6 +425,6 @@
     <script src="engine/trusted-store.js?v=1" defer></script>
     <script src="engine/followups.js?v=1" defer></script>
     <script src="engine/vault.js?v=3" defer></script>
-    <script src="app.js?v=45" defer></script>
+    <script src="app.js?v=46" defer></script>
   </body>
 </html>

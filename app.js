@@ -23,6 +23,7 @@ try { caseVault = window.AmanStepVault.createVault(); } catch (_error) { /* Four
 const copy = {
   en: {
     brandSubtitle: 'Scam emergency & recovery', privateByDesign: 'Private by design', settingsLabel: 'Settings', privateAILabel: 'Private AI:', privateAIChecking: 'checking this phone', privateAIOff: 'checks run on this phone with rules and official UAE lists', privateAIReady: 'ready on this device', privateAIDownloading: 'preparing privately on Wi-Fi', privateAIWaitingWifi: 'waiting for confirmed Wi-Fi', privateAINotSupported: 'not supported on this phone', privateAIUnavailable: 'unavailable; safety plan unchanged', skipToContent: 'Skip to content', eyebrow: 'UAE incident support',
+    rentTitle: 'Paying a rental deposit? Check it first',
     heroTitle: 'What is happening right now?', heroBody: 'Choose the closest situation. AmanStep will show one safe action first, then stay with the case.',
     safetyBoundaries: 'Safety boundaries', neverOpens: 'Never opens suspicious links', neverReports: 'Never reports without you', officialSources: 'Cites reviewed official sources',
     responseLoop: 'AmanStep response loop', userControlled: 'You stay in control', loopStop: 'Stop the pressure', loopStopBody: 'Remove the scammer’s immediate influence', loopVerify: 'Verify independently', loopVerifyBody: 'Use a reviewed route, never the message', loopRecover: 'Keep recovery moving', loopRecoverBody: 'Track actions, evidence and follow-up', oneDecision: 'One clear decision at a time',
@@ -110,6 +111,7 @@ const copy = {
   },
   ar: {
     brandSubtitle: 'طوارئ الاحتيال والتعافي', privateByDesign: 'الخصوصية أساس التصميم', settingsLabel: 'الإعدادات', privateAILabel: 'الذكاء الخاص:', privateAIChecking: 'جارٍ فحص هذا الهاتف', privateAIOff: 'يتم الفحص على هذا الهاتف بالقواعد والقوائم الرسمية في الإمارات', privateAIReady: 'جاهز على هذا الجهاز', privateAIDownloading: 'جارٍ التحضير بخصوصية عبر Wi-Fi', privateAIWaitingWifi: 'في انتظار Wi-Fi مؤكد', privateAINotSupported: 'غير مدعوم على هذا الهاتف', privateAIUnavailable: 'غير متاح؛ خطة الأمان لم تتغير', skipToContent: 'تخطَّ إلى المحتوى', eyebrow: 'دعم حوادث الاحتيال في الإمارات',
+    rentTitle: 'ستدفع عربون إيجار؟ تحقّق أولاً',
     heroTitle: 'ماذا يحدث الآن؟', heroBody: 'اختر الحالة الأقرب. ستعرض أمان ستيب إجراءً آمناً واحداً أولاً ثم تتابع الحالة معك.',
     safetyBoundaries: 'حدود الأمان', neverOpens: 'لا يفتح الروابط المشبوهة', neverReports: 'لا يبلّغ من دونك', officialSources: 'يستشهد بمصادر رسمية مراجعة',
     responseLoop: 'دورة استجابة أمان ستيب', userControlled: 'أنت صاحب القرار', loopStop: 'أوقف الضغط', loopStopBody: 'أزل تأثير المحتال المباشر', loopVerify: 'تحقق بشكل مستقل', loopVerifyBody: 'استخدم مساراً مراجعاً لا الرسالة', loopRecover: 'واصل التعافي', loopRecoverBody: 'تابع الإجراءات والأدلة والخطوات اللاحقة', oneDecision: 'قرار واضح واحد في كل مرة',
@@ -2653,6 +2655,12 @@ if (appPaths.isRoute('trusted') || appPaths.hasView('trusted')) {
       $('#analysis-status').textContent = '';
     }
   })();
+}
+// The rental check links here with "I already paid".
+if (window.location.hash === '#money-sent' && !$('#home-view').hidden) {
+  window.history.replaceState(null, '', appPaths.home_url);
+  moneyAction = 'new_case';
+  $('#money-dialog').showModal();
 }
 void restoreTrustedCredentials();
 void checkAskAgent();

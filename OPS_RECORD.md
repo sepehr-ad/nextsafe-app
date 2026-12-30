@@ -1,9 +1,9 @@
 # Public prototype operations record
 
 - Source repository: `sepehr-ad/haris-family` (private)
-- Source commit: `39b6502d485b29b12f68e2af83cbe66f87eeaa28`
+- Source commit: `local`
 - Source tag: `unreleased`
-- Build date (UTC): `2026-12-01`
+- Build date (UTC): `2026-12-30`
 - Host/provider: GitHub Pages
 - Account holder: `sepehr-ad`
 - Public origin: `https://sepehr-ad.github.io/nextsafe-app/`
