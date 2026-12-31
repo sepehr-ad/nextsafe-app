@@ -3,7 +3,7 @@
 - Source repository: `sepehr-ad/haris-family` (private)
 - Source commit: `local`
 - Source tag: `unreleased`
-- Build date (UTC): `2026-12-30`
+- Build date (UTC): `2026-12-31`
 - Host/provider: GitHub Pages
 - Account holder: `sepehr-ad`
 - Public origin: `https://sepehr-ad.github.io/nextsafe-app/`

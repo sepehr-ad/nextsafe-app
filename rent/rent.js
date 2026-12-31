@@ -19,7 +19,19 @@
 
   const EXAMPLE = Object.freeze({
     ad: "1BR in JVC, fully furnished, AED 35,000 a year. Many people are asking. Send AED 1,000 today to hold it.",
-    reply: "Our BRN is 00000. Viewing is only after the deposit. Trust me, I have other clients.",
+    reply: "Our BRN is 00000. I can only give a tour to confirmed clients. Confirmation is 1,500.",
+  });
+  // What Qwen3.5-9B answered on the laptop for exactly these two texts, one run each
+  // (eval/results/listing_reader_demo_single_messages_2026-12-30.json, tested).
+  const RECORDED = Object.freeze({
+    "1BR in JVC, fully furnished, AED 35,000 a year. Many people are asking. Send AED 1,000 today to hold it.": [
+      { code: "PAY_NOW", quote: "Send AED 1,000 today to hold it" },
+      { code: "PRESSURE", quote: "Many people are asking" },
+    ],
+    "Our BRN is [NUMBER_OR_CODE]. I can only give a tour to confirmed clients. Confirmation is 1,500.": [
+      { code: "PAY_BEFORE_VIEWING", quote: "I can only give a tour to confirmed clients. Confirmation is 1,500." },
+      { code: "EVIDENCE_REFUSED", quote: "Our BRN is [NUMBER_OR_CODE]." },
+    ],
   });
 
   const T = {
@@ -46,10 +58,8 @@
       byModel: "Found by AI in your text. Please check it.", byUser: "From your answer.",
       wrong: "This is not correct", undo: "Put it back", dismissed: "You marked this as not correct:",
       aiBody: "Fixed rules can miss everyday wording. The AmanStep AI can read it too. It can only add warnings. This exact text will be sent and not stored:",
-      aiBodyDevice: "The AI is ready on this device. It can only add warnings. It will read this text here, and nothing is sent:",
-      deviceBody: "Fixed rules can miss everyday wording. A small AI model can run inside this browser. It downloads about 1 GB once, and your text stays on this device.",
-      deviceLoad: "Download the AI (about 1 GB)", deviceLoading: "Preparing the AI: {n}%. Keep this page open.",
-      deviceFailed: "This browser could not start the AI. Try Chrome on a computer. The fixed rules still work.",
+      aiBodyRecorded: "Fixed rules can miss everyday wording. This public page has no AI server. For this example only, you can see the answer that the AI on our laptop gave on 30 December 2026. It read this text:",
+      aiShow: "Show the recorded AI answer", aiRecorded: "Recorded AI answer. It added {n} warning(s).", aiRecordedNone: "Recorded AI answer. It found nothing new.",
       aiSend: "Let the AI read it", aiAdded: "The AI added {n} warning(s).", aiNone: "The AI found nothing new. That does not mean the ad is real.", aiFailed: "The AI is not available now. The fixed rules still work.",
       readerRules: "Checked on this phone with fixed rules. They can miss unusual wording, so missing proof always holds the payment.",
       questionsTitle: "Only you know this",
@@ -113,10 +123,8 @@
       byModel: "وجدها الذكاء الاصطناعي في نصك. يرجى التأكد.", byUser: "من إجابتك.",
       wrong: "هذا غير صحيح", undo: "أعده", dismissed: "قلت إن هذا غير صحيح:",
       aiBody: "قد تفوت القواعد الثابتة بعض العبارات اليومية. يمكن للذكاء الاصطناعي أن يقرأ النص أيضاً، ويمكنه فقط إضافة تحذيرات. سيُرسل هذا النص نفسه ولن يُحفظ:",
-      aiBodyDevice: "الذكاء الاصطناعي جاهز على هذا الجهاز، ويمكنه فقط إضافة تحذيرات. سيقرأ هذا النص هنا ولن يُرسل شيء:",
-      deviceBody: "قد تفوت القواعد الثابتة بعض العبارات اليومية. يمكن لنموذج ذكاء اصطناعي صغير أن يعمل داخل هذا المتصفح. يُنزّل نحو 1 غيغابايت مرة واحدة، ويبقى نصك على هذا الجهاز.",
-      deviceLoad: "نزّل الذكاء الاصطناعي (نحو 1 غيغابايت)", deviceLoading: "جارٍ تجهيز الذكاء الاصطناعي: {n}%. أبقِ هذه الصفحة مفتوحة.",
-      deviceFailed: "تعذّر تشغيل الذكاء الاصطناعي في هذا المتصفح. جرّب متصفح Chrome على حاسوب. القواعد الثابتة تعمل.",
+      aiBodyRecorded: "قد تفوت القواعد الثابتة بعض العبارات اليومية. لا يوجد خادم ذكاء اصطناعي لهذه الصفحة العامة. لهذا المثال فقط، يمكنك رؤية الإجابة التي قدمها الذكاء الاصطناعي على حاسوبنا في 30 ديسمبر 2026. قرأ هذا النص:",
+      aiShow: "اعرض إجابة الذكاء الاصطناعي المسجلة", aiRecorded: "إجابة مسجلة من الذكاء الاصطناعي. أضافت {n} تحذير/تحذيرات.", aiRecordedNone: "إجابة مسجلة من الذكاء الاصطناعي. لم تجد شيئاً جديداً.",
       aiSend: "دع الذكاء الاصطناعي يقرأه", aiAdded: "أضاف الذكاء الاصطناعي {n} تحذير/تحذيرات.", aiNone: "لم يجد الذكاء الاصطناعي شيئاً جديداً. هذا لا يعني أن الإعلان حقيقي.", aiFailed: "الذكاء الاصطناعي غير متاح الآن. القواعد الثابتة تعمل.",
       readerRules: "تم الفحص على هذا الهاتف بقواعد ثابتة. قد تفوتها عبارات غير مألوفة، لذلك يوقف نقص الإثبات الدفع دائماً.",
       questionsTitle: "أنت فقط تعرف هذا",
@@ -175,9 +183,6 @@
   let trail = [];
   let isExample = false;
   let reader = { text: false, screenshots: false };
-  // Used only when no model server answers, and only after a tap.
-  const device = globalThis.AmanStepListingDevice.createReader();
-  let deviceAllowed = false;
   let pendingImage = "";
   let check = 0;
   const t = () => T[language];
@@ -328,11 +333,12 @@
     $("#verdict-change").hidden = !last?.changed;
     if (last?.changed) $("#verdict-change").textContent = copy.changed.replace("{before}", copy.verdict[last.changed]).replace("{now}", copy.verdict[last.verdict]);
     renderReasons(result);
-    const canRead = reader.text || device.ready();
-    $("#device-box").hidden = !deviceAllowed || canRead;
+    const waiting = unread();
+    const recorded = !reader.text && isExample && waiting.every((text) => Object.hasOwn(RECORDED, text));
+    const canRead = reader.text || recorded;
     $("#ai-box").hidden = !canRead;
-    $("#ai-body").textContent = reader.text ? copy.aiBody : copy.aiBodyDevice;
-    const waiting = canRead ? unread() : [];
+    $("#ai-body").textContent = reader.text ? copy.aiBody : copy.aiBodyRecorded;
+    $("#ai-send").textContent = reader.text ? copy.aiSend : copy.aiShow;
     $("#ai-preview").textContent = waiting.join("\n\n");
     for (const id of ["#ai-body", "#ai-preview", "#ai-send"]) $(id).hidden = !waiting.length;
     $("#reader-note").textContent = copy.readerRules;
@@ -351,7 +357,10 @@
   }
 
   async function askReader(kind, content) {
-    if (!reader.text && kind === "text") return { signs: await device.read(content) };
+    if (!reader.text && kind === "text") {
+      if (!isExample || !Object.hasOwn(RECORDED, content)) throw new Error("no_recorded_answer");
+      return { signs: RECORDED[content] };
+    }
     const response = await fetch(`${relayBase}/api/agent/listing`, {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit", cache: "no-store",
       body: JSON.stringify({ language, kind, content }),
@@ -453,25 +462,13 @@
         count += added.length;
       }
       record("ai", "", before.verdict);
-      $("#ai-status").textContent = count ? t().aiAdded.replace("{n}", String(count)) : t().aiNone;
+      const done = reader.text ? [t().aiAdded, t().aiNone] : [t().aiRecorded, t().aiRecordedNone];
+      $("#ai-status").textContent = count ? done[0].replace("{n}", String(count)) : done[1];
       if (count) toVerdict();
     } catch {
       if (count) record("ai", "", before.verdict);
       $("#ai-status").textContent = t().aiFailed;
     } finally { $("#ai-send").disabled = false; }
-  });
-
-  $("#device-load").addEventListener("click", async () => {
-    $("#device-load").disabled = true;
-    const progress = (value) => { $("#device-status").textContent = t().deviceLoading.replace("{n}", String(Math.round(value * 100))); };
-    progress(0);
-    try {
-      await device.load({ userConfirmed: true, onProgress: progress });
-      $("#device-status").textContent = "";
-      render();
-      $("#ai-send").focus();
-    } catch { $("#device-status").textContent = t().deviceFailed; }
-    finally { $("#device-load").disabled = false; }
   });
 
   $("#photo").addEventListener("change", async (event) => {
@@ -503,15 +500,13 @@
   load();
   if (state.ad) $("#ad").value = state.ad;
   render();
-  const allowDevice = () => { deviceAllowed = Boolean(navigator.gpu) && !reader.text; render(); };
-  if (!relayBase) allowDevice();
-  else {
+  if (relayBase) {
     fetch(`${relayBase}/health`, { cache: "no-store", credentials: "omit" })
       .then((response) => response.json())
       .then((health) => {
         reader = { text: health?.listing_reader?.enabled === true, screenshots: health?.listing_reader?.reads_screenshots === true };
-        allowDevice();
+        render();
       })
-      .catch(allowDevice);
+      .catch(() => { /* fixed rules stay available */ });
   }
 })();

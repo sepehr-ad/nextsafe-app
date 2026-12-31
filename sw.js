@@ -45,7 +45,6 @@ const ASSETS = [
   assetUrl('rent/rent.css?v=1'),
   assetUrl('rent/rent.js?v=1'),
   assetUrl('engine/rental.js?v=1'),
-  assetUrl('engine/listing-device.js?v=1'),
   assetUrl('manifest.webmanifest'),
   assetUrl('icon.svg'),
   assetUrl('runtime-policies.js'),
